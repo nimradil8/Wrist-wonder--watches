@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact Us</title>
+<link rel="stylesheet" href="style.css">
+
+<style>
+/* NAVBAR ONLY FOR CONTACT PAGE */
+.contact-navbar {
+    background: #2b2b2b; /* dark grey */
+}
+
+.contact-navbar nav a {
+    color: #e5e5e5;
+    padding: 10px 15px;
+    transition: 0.3s;
+}
+
+.contact-navbar nav a:hover {
+    background: #8b5a2b; /* brown flash */
+    color: #fff;
+    border-radius: 4px;
+}
+
+/* PAGE BACKGROUND */
+.contact-page {
+    min-height: 100vh;
+    background:
+        linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+        url("image/contact-bg.jpg") center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+}
+
+/* CONTENT CENTERING */
+.contact-content {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* BOX */
+.contact-box {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 12px;
+    max-width: 1000px;
+    width: 90%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    color: #fff;
+}
+
+/* FORM */
+.contact-form input,
+.contact-form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 6px;
+    border: none;
+    margin-bottom: 15px;
+}
+
+.contact-form button {
+    background: #8b5a2b;
+    border: none;
+    padding: 12px;
+    color: #fff;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+.contact-form button:hover {
+    opacity: 0.9;
+}
+
+@media (max-width: 768px) {
+    .contact-box {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- CONTACT NAVBAR -->
+<header class="contact-navbar">
+    <nav>
+        <a href="/index.html">Home</a>
+        <a href="/contacts.html">Contacts</a>
+        <a href="/info.html">Info</a>
+        <a href="/products.html">Products</a>
+        <a href="/cart.html">Cart</a>
+        <a href="/login.html">Login</a>
+        <a href="/signup.html">Signup</a>
+    </nav>
+</header>
+
+<section class="contact-page">
+    <div class="contact-content">
+        <div class="contact-box">
+
+            <!-- INFO -->
+            <div>
+                <h1>Contact Us</h1>
+                <p>We value your feedback and inquiries.</p>
+                <p><strong>Email:</strong> support@yourshop.com</p>
+                <p><strong>Phone:</strong> +92 300 1234567</p>
+                <p><strong>Location:</strong> Karachi, Pakistan</p>
+            </div>
+
+            <!-- FORM -->
+            <form class="contact-form" action="/send-message" method="POST">
+                <input type="text" name="name" placeholder="Your Name" required>
+                <input type="email" name="email" placeholder="Your Email" required>
+                <textarea name="message" rows="5" placeholder="Your Message" required></textarea>
+                <button type="submit">Send Message</button>
+            </form>
+
+        </div>
+    </div>
+</section>
+
+<!-- Confirmation Message Script -->
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const status = params.get('status');
+    
+    if (status === 'success') {
+        alert("Thank you! Your message has been sent successfully.");
+        // Optional: Remove the query parameter from URL for cleaner look
+        window.history.replaceState({}, document.title, window.location.pathname);
+    } else if (status === 'error') {
+        alert("Sorry, there was an error sending your message. Please try again later.");
+        // Optional: Clean URL
+        window.history.replaceState({}, document.title, window.location.pathname);
+    }
+</script>
+
+</body>
+</html>
